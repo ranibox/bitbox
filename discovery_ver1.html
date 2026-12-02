@@ -71,14 +71,17 @@ svg.ic{width:18px;height:18px;flex:none}
 @keyframes bloom{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(3.2)}}
 .ltitle{text-align:center}
 .ltitle h1{font-size:54px;font-weight:600;letter-spacing:-.025em;color:#edf3ff;opacity:0;filter:blur(12px);transform:translateY(10px);transition:all 1.2s var(--ease)}
+.ltitle h1 .shine{color:#edf3ff;background:linear-gradient(105deg,#edf3ff 0%,#edf3ff 40%,#aac0f4 46%,#ffffff 50%,#aac0f4 54%,#edf3ff 60%,#edf3ff 100%);background-size:300% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 5.5s ease-in-out 1.6s infinite}
+@keyframes shine{0%{background-position:100% 0}45%,100%{background-position:0% 0}}
 .ltitle h1 em{font-style:normal;font-weight:300;color:#edf3ff;margin-right:.16em}
 .ltitle p{margin-top:14px;font-size:19.5px;font-weight:300;letter-spacing:.005em;color:rgba(190,205,240,.62);opacity:0;transform:translateY(8px);transition:all 1.2s var(--ease) .3s}
 .ltitle.show h1,.ltitle.show p{opacity:1;filter:none;transform:none}
 .lpanel{margin-top:76px;text-align:center;opacity:0;transform:translateY(14px);transition:all 1s var(--ease) .1s}
 .lpanel.show{opacity:1;transform:none}
 .lgst{font-size:15px;font-weight:600;letter-spacing:.18em;color:#e5e7eb;opacity:.8;text-transform:uppercase}
-.lflags{display:flex;gap:20px;justify-content:center}
-.flag{width:19px;height:19px;border-radius:50%;padding:0;cursor:pointer;opacity:.55;transition:.25s var(--ease);display:grid;place-items:center;position:relative;box-shadow:0 0 0 0 rgba(255,255,255,0)}
+.lflags{display:flex;gap:16px;justify-content:center}
+.flag{width:23px;height:23px;border-radius:50%;padding:0;cursor:pointer;opacity:.55;transition:.25s var(--ease);display:grid;place-items:center;position:relative;box-shadow:0 0 0 0 rgba(255,255,255,0)}
 .flag svg{display:block;border-radius:50%}
 .flag:hover{opacity:.95;transform:scale(1.1)}
 .flag.on{opacity:1;box-shadow:0 0 0 2px #04102e,0 0 0 3.5px rgba(126,163,255,.9)}
@@ -93,14 +96,17 @@ svg.ic{width:18px;height:18px;flex:none}
 .lf input{width:100%;height:46px;padding:0 14px 0 42px;background:transparent;color:#fff;font-size:15px}
 .lf input::placeholder{color:#6f80ad}
 .lf input:focus{outline:0;background:rgba(255,255,255,.04)}
-.lgo{align-self:stretch;width:95px;height:auto;border-radius:14px;display:grid;place-items:center;flex:none;color:#a9b8e0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .3s var(--ease),border-color .3s,color .3s,box-shadow .3s}
-.lgo svg{width:24px;height:24px;overflow:visible}
+.lgo{align-self:stretch;width:95px;height:auto;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;flex:none;
+  color:#dbe5ff;background:rgba(67,112,255,.08);border:1.5px solid rgba(67,112,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:transform .35s var(--spring),box-shadow .35s var(--ease),background .3s,color .3s,border-color .3s}
+.lgo .lt{font-size:13.5px;font-weight:600;letter-spacing:.06em}
+.lgo svg{width:22px;height:22px;overflow:visible}
 .lgo svg .ar{transition:transform .35s var(--spring)}
-.lgo:hover{color:#fff;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.09)}
-.lgo:hover svg .ar{transform:translateX(3px)}
-.lgo:active svg .ar{transform:translateX(5px)}
-.lgo.ready{color:#fff;background:rgba(67,112,255,.82);border-color:rgba(140,170,255,.6);box-shadow:0 8px 26px rgba(67,112,255,.38)}
-.lgo.ready:hover{background:rgba(80,124,255,.95)}
+.lgo:hover{transform:scale(1.05);color:#8fb2ff;border-color:#6a8dff;background:rgba(67,112,255,.16);box-shadow:0 0 0 5px rgba(67,112,255,.14),0 12px 34px rgba(67,112,255,.38)}
+.lgo:hover svg .ar{animation:lgin .9s var(--ease) infinite}
+@keyframes lgin{0%{transform:translateX(-3px);opacity:.4}55%{transform:translateX(3px);opacity:1}100%{transform:translateX(3px);opacity:0}}
+.lgo:active{transform:scale(.98)}
+.lgo.ready{background:rgba(67,112,255,.2);border-color:#5f84ff}
 .lerr{height:0;overflow:hidden;margin-top:10px;font-size:12.5px;color:#ffb3ad;transition:height .3s}
 .lerr.on{height:20px}
 .lform.shake{animation:shake .4s}
@@ -696,7 +702,7 @@ textarea.in{height:92px;padding:12px 14px;line-height:1.6;resize:none}
   <canvas id="dots"></canvas>
   <div class="lcen">
     <div class="orbwrap" id="lorb"><div class="bloom" id="bloom"></div><div class="orb"><div class="glow"></div><div class="core"><span class="b b1"></span><span class="b b2"></span><span class="b b3"></span></div><div class="gloss"></div><div class="ring"></div></div></div>
-    <div class="ltitle" id="ltitle"><h1><em>AI BOX</em> Discovery</h1><p>Uncover the problem on site, and build the answer on the spot</p></div>
+    <div class="ltitle" id="ltitle"><h1><em>AI BOX</em> <span class="shine">Discovery</span></h1><p>Uncover the problem on site, and build the answer on the spot</p></div>
     <div class="lpanel" id="lpanel">
       <div class="lflags" id="lflags"></div>
       <form class="lform" id="lform" autocomplete="off" novalidate>
@@ -704,7 +710,7 @@ textarea.in{height:92px;padding:12px 14px;line-height:1.6;resize:none}
           <div class="lf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.6 4.5-5.4 8-5.4s6.5 1.8 8 5.4"/></svg><input id="lid" placeholder="Account ID" aria-label="Account ID"></div>
           <div class="lf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg><input id="lpw" type="password" placeholder="Password" aria-label="Password"></div>
         </div>
-        <button class="lgo" id="lgo" type="submit" aria-label="Sign in" title="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4"/><g class="ar"><path d="M3.5 12h11M10.5 8l4 4-4 4"/></g></svg></button>
+        <button class="lgo" id="lgo" type="submit" aria-label="Login" title="Login"><span class="lt">Login</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4"/><g class="ar"><path d="M3.5 12h11M10.5 8l4 4-4 4"/></g></svg></button>
       </form>
       <div class="lerr" id="lerr">Enter your account ID and password.</div>
     </div>
@@ -779,8 +785,8 @@ textarea.in{height:92px;padding:12px 14px;line-height:1.6;resize:none}
         <!-- 고객 인터뷰 -->
         <div class="hp" id="hpIv">
           <div class="ivc">
-            <div class="ivh"><div><h3 data-i="ivTitle">고객 인터뷰로 시작</h3><p data-i="ivSub">고객사와 인터뷰 기본정보만 넣으면 시작합니다. 나머지 29개 항목은 대화하며 채웁니다.</p></div>
-              <select id="salesPick"><option value="">세일즈 포털 PreSales에서 불러오기</option></select></div>
+            <div class="ivh"><div><h3 data-i="ivTitle">고객 인터뷰로 시작</h3></div>
+              <select id="salesPick"><option value="">인터뷰 불러오기</option></select></div>
             <div class="ivb">
               <div class="fg c3"><label>고객사명<i>*</i></label><input class="in" id="fCust" placeholder="고객사명을 입력하세요"></div>
               <div class="fg c3"><label>현장 · 프로젝트명<em>Sales 제목</em></label><input class="in" id="fProj" placeholder="예: 진례공장 2동 생산 모니터링 시스템"></div>
@@ -1031,7 +1037,7 @@ var FC=0;function flagSVG(l,sz){var id="fc"+(++FC);return '<svg viewBox="0 0 48 
 /* ═════════ 2. 로그인 (인트로) ═════════ */
 var picked=null;
 (function(){
-  var box=$("lflags");["en","ko","zh","ja"].forEach(function(l){var b=document.createElement("button");b.type="button";b.className="flag";b.title=FLAGS[l].n;b.setAttribute("aria-label",FLAGS[l].n);b.innerHTML=flagSVG(l,19);
+  var box=$("lflags");["en","ko","zh","ja"].forEach(function(l){var b=document.createElement("button");b.type="button";b.className="flag";b.title=FLAGS[l].n;b.setAttribute("aria-label",FLAGS[l].n);b.innerHTML=flagSVG(l,23);
     b.onclick=function(){picked=l;box.querySelectorAll(".flag").forEach(function(x){x.classList.toggle("on",x===b)});$("lid").focus()};box.appendChild(b)});
 })();
 /* 점 필드 (은은한 드리프트) */
