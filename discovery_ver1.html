@@ -896,7 +896,7 @@ textarea.in{height:92px;padding:12px 14px;line-height:1.6;resize:none}
           <div id="qboard"></div>
         </div>
           <div class="actrow"><span class="hint">다 채우지 않아도 다음으로 넘어갈 수 있습니다. 비어 있는 칸은 리포트에서 '미확인'으로 남습니다.</span><span class="sp"></span>
-            <button class="btn pri" data-go="2">다음 · 현장 자료와 컨텐츠</button></div>
+            <button class="btn pri" data-go="2">다음 · 현장 자료 · 인터뷰</button></div>
         </div>
 
         <!-- 2 현장 자료 · 컨텐츠 -->
@@ -1248,7 +1248,7 @@ function renderSide(){
     var done=c&&((s===1&&bzN(c)>=10)||(s===2&&(c.drawings.length||Object.keys(c.cg).length||siN(c)))||(s===3&&c.vers.length)||(s===4&&c.vers.length>1));
     b.classList.toggle("done",!!done);b.classList.toggle("run",!!c&&s===3&&c.st==="run");
     b.classList.toggle("skip",!!c&&c.kind==="dr"&&s<3&&!done);
-    st.textContent=!c?"":(s===1?bzN(c)+"/29":(s===3&&c.st==="run"?"생성 중":(s===4&&c.vers.length?"v"+c.vers.length:(c.kind==="dr"&&s<3?"선택":""))))});
+    st.textContent=!c?"":(s===1?bzN(c)+"/29":(s===3&&c.st==="run"?"생성 중":(s===4&&c.vers.length?"v"+c.vers.length:(c.kind==="dr"&&s<3&&!done?"선택":""))))});
   document.querySelectorAll(".outb").forEach(function(b){b.classList.toggle("on",!!c&&S.step===b.dataset.s)});
 }
 document.querySelectorAll(".stp").forEach(function(b){b.onclick=function(){if(S.cur)go(+b.dataset.s)}});
@@ -1338,8 +1338,23 @@ function renderHome(){var R=CASES.filter(function(c){return c.st==="ok"}).slice(
   $("recentG").innerHTML=h;$("recentG").querySelectorAll(".rc").forEach(function(b){b.onclick=function(){openCase(byId(b.dataset.id))}})}
 
 /* ═════════ 6. 워크스페이스 ═════════ */
-function openCase(c,step){S.cur=c;showView("vWs");
-  if(!step)step=c.st==="run"?3:(c.st==="ok"?4:1);
+/* 데모: 지난 디스커버리를 열면 모든 단계가 채워진 상태로 1단계부터 순서대로 볼 수 있게 (모든 건 같은 예시 데이터) */
+var DEMO_SI={0:{ind:["데이터센터"],kind:["기업 전산실"],state:["운영 중"],scope:["한 층 · 한 구역"],size:"5층 · 전산실 약 1,200㎡"},1:{zone:"전산실, 전기실 A·B, 보안관제실",eq:"서버 랙 48, UPS 2, 항온항습기 4, 배터리 캐비닛 2",src:["설비대장 엑셀"]},
+ 2:{who:["교대 당직 운영자","현장 정비 담당"],shift:["24시간 교대"],first:"운영자는 경보와 위치, 책임자는 전력·가동률 추이"},3:{what:"지난달 새벽, 전산실 B열 랙 온도 상승",how:"당직자가 순찰 중 체감으로 약 40분 뒤 발견",act:"정비 담당 호출 후 항온항습기 재가동",cost:"복구 2시간 · 서버 3대 셧다운",stuck:"어느 랙인지 찾는 데 가장 오래 걸림",pain:["시스템마다 따로 봄","문제 위치 찾기가 느림","경보가 너무 많음"]},
+ 4:{better:"이상 위치를 찾는 시간",now:"평균 30~40분, 순찰로 확인",want:"5분 이내, 내년 1분기까지"},5:{kpi:"랙 온도, 전력 사용률, UPS 상태",range:"랙 흡기 18~27℃",cycle:["실시간"]},6:{alarm:"랙 온도 28℃ 초과, UPS 배터리 이상",todo:"당직자가 위치 확인 후 정비 담당 호출",notify:["화면 팝업","문자 · 메신저"]},
+ 7:{act2:["위치 찾아가기","상세 이력 보기","담당자 호출"]},8:{sys:"BMS, DCIM, 엑셀 점검표",merge:"온도 · 전력 · 경보를 한 화면에"},9:{quote:"\"알았을 때는 이미 늦어요. 미리 알고 싶어요.\""},10:{where:["관제실 벽면 대형 화면"],form:["3D와 2D 함께"],lang:["한국어"]}};
+function demoFill(c){if(c.demo||c.st!=="ok")return;c.demo=1;
+  var k;for(k in KTBZ)if(!(c.bz[k]&&c.bz[k].length))c.bz[k]=KTBZ[k].slice();
+  if(!Object.keys(c.cg).length)c.cg={"인프라 관리":"상","AI 데이터센터 관리":"상","스마트그리드 전기설비 관리":"중","스마트 보안 관리":"하"};
+  c.si=c.si||{};for(k in DEMO_SI)if(!c.si[k])c.si[k]=JSON.parse(JSON.stringify(DEMO_SI[k]));c.siOpen=-1;
+  if(!c.drawings.length)c.drawings=DW.slice();
+  if(!c.docs.length)c.docs=[{n:"운영매뉴얼_v3.pdf",e:"PDF",sz:"2.4MB",kind:"doc"},{n:"설비대장_2026.xlsx",e:"XLSX",sz:"380KB",kind:"doc"}];
+  var iv=c.iv;iv.place=iv.place||"고객사 본사 3층 회의실";iv.bg=iv.bg||"현장마다 따로 보던 모니터링을 한곳으로 모으고, 이상을 더 빨리 알아채기 위해";iv.req=iv.req||"온도·전력·경보를 3D 현장 위에서 한 화면으로";iv.eff=iv.eff||"이상 위치를 찾는 시간 단축, 야간 당직 부담 감소";iv.budget=iv.budget||"계획";iv.model=iv.model||"온프라미스";iv.cloud=iv.cloud||"조건부가능";iv.pub=iv.pub||"불가";
+  if(!iv.custs||!iv.custs.length)iv.custs=[["김도윤","팀장","운영팀","","",""],["박서연","대리","시설관리팀","","",""]];
+  var T=function(m){return hhmm(new Date(c.at.getTime()-m*60000))},t0;
+  c.logs=c.logs.concat([{t:T(22),who:"고객",tag:"발견",cls:"g",text:"“예산은 5억에서 10억 사이로 보고 있고, 6개월 안에 끝내고 싶어요.”",sub:"Q03 예산금액 · Q08 예상기간 칸에 기록"},{t:T(31),who:"FDE",tag:"현장",cls:"g",text:"현장 인터뷰 · 최근 있었던 일",sub:"B열 랙 온도 상승 · 위치 찾기에 40분"},{t:T(38),who:"고객",tag:"메모",text:"“알았을 때는 이미 늦어요. 미리 알고 싶어요.”"}])}
+function openCase(c,step){S.cur=c;showView("vWs");demoFill(c);
+  if(!step)step=c.st==="run"?3:1;
   if(c.st==="run"&&(!S.build||S.build.c!==c))startBuild(c);
   renderHead();go(step)}
 function renderHead(){var c=S.cur;$("wsLg").textContent=ini(c.cust);$("wsNm").textContent=c.cust;$("wsPj").textContent=c.proj;
@@ -1352,7 +1367,7 @@ function go(s){var c=S.cur;if(!c)return;S.step=s;
   var busy=c.st==="run";
   $("rpSay").style.display=(s===1||s===2||((s==="rep"||s==="biz")&&false))?"":"none";
   $("rpChg").style.display=(s===4&&!busy)?"":"none";
-  $("rpBuild").style.display=(s===3||(s===4&&busy))?"":"none";$("busyNm").textContent=c.proj;
+  $("rpBuild").style.display=((s===3||s===4)&&busy)?"":"none";$("busyNm").textContent=c.proj;
   if(s==="rep"||s==="biz"){$("rpSay").style.display="none"}
   renderSide();renderHead();renderLog()}
 document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){var v=b.dataset.go;go(isNaN(+v)?v:+v);$("p"+v)&&$("p"+v).querySelector(".pscroll")&&($("p"+v).querySelector(".pscroll").scrollTop=0)}});
