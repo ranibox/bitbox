@@ -542,8 +542,8 @@ textarea.in{height:92px;padding:12px 14px;line-height:1.6;resize:none}
 .scx{display:flex;align-items:center;gap:8px;padding-top:12px;margin-top:4px;border-top:1px dashed var(--line2)}
 .scx>span{width:104px;font-size:13px;font-weight:600;color:var(--ink2);flex:none;margin-right:4px}
 .scx .add{height:32px;padding:0 13px;border-radius:99px;border:1px dashed var(--line2);font-size:12.5px;color:var(--ink2)}
-.scx .ask{height:32px;padding:0 14px;border-radius:99px;border:1px solid #c9d4ff;background:#eef2ff;font-size:12.5px;font-weight:700;color:var(--blue2)}
-.scx .ask.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.scx .askb{height:32px;padding:0 14px;border-radius:99px;border:1px solid #c9d4ff;background:#eef2ff;font-size:12.5px;font-weight:700;color:var(--blue2)}
+.scx .askb.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .aiq{margin-top:14px;padding:16px 18px;border-radius:12px;background:#f6f8ff;border:1px solid #d6defc}
 .aiq .h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--blue2)}
 .aiq .h i{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(67,112,255,.16)}
@@ -891,8 +891,7 @@ textarea.in{height:92px;padding:12px 14px;line-height:1.6;resize:none}
         <!-- 1 비즈니스 기본정보 (포털 Q01–Q29) -->
         <div class="pane" id="p1"><div class="pscroll">
           <div class="ph"><h2 data-i="s1">비즈니스 기본정보</h2><p>고객과 대화하며 칸을 채웁니다 · 세일즈 포털 비즈니스 인터뷰 Q01–Q29와 동일</p></div>
-          <div class="bzbar"><span class="lb">관점</span><div class="seg" id="roleSeg"><button class="on" data-r="">전체</button><button data-r="임원">임원</button><button data-r="실무">실무</button><button data-r="관리자">관리자</button></div>
-            <span class="lb" style="margin-left:16px">인터뷰 상태</span><div class="chips" data-g="status" id="stChips"></div>
+          <div class="bzbar"><span class="lb">인터뷰 상태</span><div class="chips" data-g="status" id="stChips"></div>
             <div class="cov"><span>채워진 칸</span><div class="tr"><i id="covI"></i></div><b id="covN">0</b><span>/ 29</span></div></div>
           <div id="qboard"></div>
         </div>
@@ -1378,13 +1377,12 @@ $("sayBtn").onclick=function(){var c=S.cur,tx=$("sayTx").value.trim();if(!c||!tx
 
 /* ── 1 비즈니스 기본정보 보드 ── */
 var OPEN={};
-$("roleSeg").querySelectorAll("button").forEach(function(b){b.onclick=function(){S.role=b.dataset.r;$("roleSeg").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});renderBoard()}});
 function renderBoard(){var c=S.cur,n=bzN(c);$("covN").textContent=n;$("covI").style.width=(n/29*100)+"%";
   chipGroup($("stChips"),IVOPT.status,c.iv.status,function(v){c.iv.status=v;log(c,{who:"FDE",tag:"상태",text:"인터뷰 상태 → "+v})});
   var rq=S.role?ROLEQ[S.role]:null,h="";
   QG.forEach(function(g){var done=g[2].filter(function(q){return c.bz[q]&&c.bz[q].length}).length;
     h+='<div class="qgrp"><div class="qgh">'+g[0]+'<small>'+g[1]+'</small><span class="c">'+done+' / '+g[2].length+'</span></div><div class="qgs">';
-    g[2].forEach(function(q){var sel=c.bz[q]||[],o=OPT[q],lim=OPEN[q]?o.length:Math.min(o.length,q==="Q04"?10:9),dim=rq&&rq.indexOf(q)<0;
+    g[2].forEach(function(q){var sel=c.bz[q]||[],o=OPT[q],lim=OPEN[q]?o.length:Math.min(o.length,q==="Q04"?10:9),dim=false;
       h+='<div class="qc'+(sel.length?' fill':'')+(dim?' dim':'')+'" id="q_'+q+'"><div class="qt"><span class="n">'+q+'</span><b>'+QN[q]+(REQ[q]?'<i style="color:var(--red);font-style:normal"> *</i>':'')+'</b><span class="m">'+(MULTI[q]?'복수':'단일')+'</span><span class="dot"></span></div><div class="qq">'+QT[q]+'</div><div class="qo">';
       if(SELQ[q]){h+='<select class="qsel'+(sel.length?' on':'')+'" data-s="'+q+'"><option value="">'+(q==="Q15"?"예산 편성 월 선택":"구축 시작 시기 선택")+'</option>'+o.map(function(v){return'<option'+(sel[0]===v?' selected':'')+'>'+esc(v)+'</option>'}).join("")+'</select></div><input class="qx" data-x="'+q+'" placeholder="직접 입력 후 Enter"></div>';return}
       var shown=o.slice(0,lim);sel.forEach(function(v){if(shown.indexOf(v)<0)shown.push(v)});
@@ -1472,7 +1470,7 @@ function renderStory(){var c=S.cur;if(!c.si)c.si={};if(c.siOpen==null)c.siOpen=c
         h+='</div>'});
       if(c.siMemo[i])h+='<div class="scr"><label>직접 작성</label><textarea data-t="'+i+'|memo" placeholder="정해진 칸에 없는 내용을 적어 둡니다">'+esc(v.memo||"")+'</textarea></div>';
       var askOn=c.siAsk[i]!=null?c.siAsk[i]:s.g===1;
-      h+='<div class="scx"><span>직접 작성</span><button class="add" data-m="'+i+'">+ 직접 작성</button><button class="ask'+(askOn?' on':'')+'" data-a="'+i+'">ASK LLM</button></div>';
+      h+='<div class="scx"><span>직접 작성</span><button class="add" data-m="'+i+'">+ 직접 작성</button><button class="askb'+(askOn?' on':'')+'" data-a="'+i+'">ASK LLM</button></div>';
       if(askOn)h+=aiPanel(c,i,v);
       h+='</div>'}
     h+='</div>'});
@@ -1591,7 +1589,8 @@ function renderRep(){var c=S.cur;
   function R(x,y,w,h,f){var r=document.createElementNS(NS,"rect");r.setAttribute("x",x);r.setAttribute("y",y);r.setAttribute("width",w);r.setAttribute("height",h);r.setAttribute("fill",f);svg.appendChild(r)}
   for(var i=0;i<21;i++)for(var j=0;j<21;j++){if((i<8&&j<8)||(i>12&&j<8)||(i<8&&j>12))continue;if(rnd()>.5)continue;R(i,j,1,1,"#141822")}
   [[0,0],[14,0],[0,14]].forEach(function(f){R(f[0],f[1],7,7,"#141822");R(f[0]+1,f[1]+1,5,5,"#fff");R(f[0]+2,f[1]+2,3,3,"#141822")})})();
-$("qrc").onclick=function(){toast("디스커버리 리포트 페이지를 만들었습니다 · 72시간 유효 (시연)")};
+/* QR → 같은 폴더의 discovery_report.html을 새 탭으로 */
+$("qrc").onclick=function(){var w=window.open("discovery_report.html","_blank");if(!w)toast("팝업이 막혀 있습니다. 브라우저에서 팝업을 허용해 주세요.")};
 $("renoBtn").onclick=function(){toast("RENOBIT에서 Version "+S.cur.vers.length+"을 엽니다 (시연)")};
 
 /* ── 비즈니스 결과 (담당자용) ── */
