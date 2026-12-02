@@ -97,16 +97,16 @@ svg.ic{width:18px;height:18px;flex:none}
 .lf input::placeholder{color:#6f80ad}
 .lf input:focus{outline:0;background:rgba(255,255,255,.04)}
 .lgo{align-self:stretch;width:95px;height:auto;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;flex:none;
-  color:#dbe5ff;background:rgba(67,112,255,.08);border:1.5px solid rgba(67,112,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  --lc:#93a4cc;color:var(--lc);background:rgba(150,170,220,.12);border:1.5px solid var(--lc);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   transition:transform .35s var(--spring),box-shadow .35s var(--ease),background .3s,color .3s,border-color .3s}
 .lgo .lt{font-size:13.5px;font-weight:600;letter-spacing:.06em}
 .lgo svg{width:22px;height:22px;overflow:visible}
 .lgo svg .ar{transition:transform .35s var(--spring)}
-.lgo:hover{transform:scale(1.05);color:#8fb2ff;border-color:#6a8dff;background:rgba(67,112,255,.16);box-shadow:0 0 0 5px rgba(67,112,255,.14),0 12px 34px rgba(67,112,255,.38)}
+.lgo:hover{--lc:#9fbcff;transform:scale(1.05);background:rgba(120,155,255,.18);box-shadow:0 0 0 5px rgba(110,145,255,.13),0 12px 34px rgba(67,112,255,.32)}
 .lgo:hover svg .ar{animation:lgin .9s var(--ease) infinite}
 @keyframes lgin{0%{transform:translateX(-3px);opacity:.4}55%{transform:translateX(3px);opacity:1}100%{transform:translateX(3px);opacity:0}}
 .lgo:active{transform:scale(.98)}
-.lgo.ready{background:rgba(67,112,255,.2);border-color:#5f84ff}
+.lgo.ready{--lc:#a9b9e0;background:rgba(150,170,220,.17)}
 .lerr{height:0;overflow:hidden;margin-top:10px;font-size:12.5px;color:#ffb3ad;transition:height .3s}
 .lerr.on{height:20px}
 .lform.shake{animation:shake .4s}
