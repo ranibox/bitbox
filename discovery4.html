@@ -1473,6 +1473,14 @@ button.ghd:hover{background:rgba(67,112,255,.08)}
 .ffplus{width:34px;height:34px;border-radius:50%;border:1.5px dashed var(--blue2);color:var(--blue2);background:#fff;display:inline-flex;align-items:center;justify-content:center;margin-top:6px;cursor:pointer}
 .ffplus:hover{background:var(--blue2);color:#fff;border-style:solid}
 
+
+/* 선택 상태 톤다운 — 포인트 컬러는 CTA·진행률에만, 선택 칩은 명도↑ 채도↓ */
+:root{--selBg:#d8e1f6;--selBd:#a9b9e3;--selTx:#1d44d6;--selBdHover:#8ea2d6}
+.chip.on,.qc.on,.bzh .cp.on,.cgc .pri u.on{background:var(--selBg);border-color:var(--selBd);color:var(--selTx)}
+.chip.on:hover,.qc.on:hover{border-color:var(--selBdHover);color:var(--selTx)}
+.chip.on u{background:rgba(29,68,214,.12);color:var(--selTx)}
+.qs.fill{border-color:var(--selBd)}
+.qs.fill:hover{border-color:var(--selBdHover)}
 </style><style id="i18n-cjk-fonts">
 html[lang="zh-TW"]{--font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif}
 html[lang="ja"]{--font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif}
