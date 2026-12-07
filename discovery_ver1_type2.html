@@ -970,13 +970,14 @@ textarea.in{height:92px;padding:12px 14px;line-height:1.6;resize:none}
     <section class="view on" id="vHome">
       <div class="hw">
         <div class="hh"><div class="mini-orb"></div><h1 data-i="hTitle">무엇을 만들까요?</h1><p data-i="hSub">고객과 마주 앉았다면 인터뷰로, 요청이 이미 정리되어 있다면 바로 요청으로 시작하세요.</p></div>
-        <div class="modes"><div class="seg" id="modeSeg">
+        <!-- TYPE2: [바로 요청 | 고객 인터뷰] 선택 삭제 — 새 디스커버리는 고객 인터뷰로만 시작 (바로 요청 마크업은 숨김) -->
+        <div class="modes" style="display:none"><div class="seg" id="modeSeg">
           <button data-m="dr" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg><span data-i="mDr">바로 요청</span></button>
           <button data-m="iv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3.5a3 3 0 013 3v5a3 3 0 01-6 0v-5a3 3 0 013-3z"/><path d="M6 11a6 6 0 0012 0M12 17v3.5"/></svg><span data-i="mIv">고객 인터뷰</span></button>
         </div></div>
 
         <!-- 고객 인터뷰 -->
-        <div class="hp" id="hpIv">
+        <div class="hp on" id="hpIv" style="margin-top:36px">
           <div class="ivc">
             <div class="ivh"><div><h3 data-i="ivTitle">고객 인터뷰로 시작</h3></div>
               <select id="salesPick"><option value="">인터뷰 불러오기</option></select></div>
@@ -995,7 +996,7 @@ textarea.in{height:92px;padding:12px 14px;line-height:1.6;resize:none}
         </div>
 
         <!-- 바로 요청 -->
-        <div class="hp on" id="hpDr">
+        <div class="hp" id="hpDr" style="display:none">
           <div class="pbox" id="dBox">
             <div class="pcust"><label>고객사<i>*</i></label><input id="dCust" placeholder="고객사명을 입력하세요"><span class="dv"></span><input id="dProj" placeholder="현장 · 프로젝트명 (선택)"></div>
             <textarea id="dPrompt" data-ip="dPh" placeholder="예) 데이터센터 디지털 트윈을 만들어줘. 전산실·전기실의 온도·전력·경보를 보여줘."></textarea>
@@ -1387,7 +1388,7 @@ mkCase({cust:"K사",proj:"물리보안 디지털트윈",kind:"iv",st:"iv",at:min
     mkCase({cust:cu[k],proj:pj[(k*7+i)%25],kind:kind,st:st,at:mins(60*24*(3+i*2)+i*37),goal:pj[(k*7+i)%25]})}})();
 
 /* ═════════ 4. 앱 상태 · 공통 ═════════ */
-var S={cur:null,step:null,mode:"dr",dAtt:[],build:null,role:""};
+var S={cur:null,step:null,mode:"iv",dAtt:[],build:null,role:""};
 function setLang(l){LANG=l;applyI18n();$("langFlag").innerHTML=flagSVG(l,20);$("langName").textContent=FLAGS[l].n;
   var m=$("langMenu");m.innerHTML="";["ko","en","ja","zh"].forEach(function(k){var b=document.createElement("button");b.className=k===l?"on":"";b.innerHTML=flagSVG(k,20)+"<span>"+FLAGS[k].n+"</span>";b.onclick=function(){setLang(k);closeDD()};m.appendChild(b)});
   renderAll()}
